@@ -178,7 +178,7 @@ export const totalTokens = (
  *
  * If `total` is `undefined`, returns `undefined` (we don't fabricate
  * counts). If `subtrahend` is `undefined`, returns `total` unchanged. The
- * provider-native breakdown stays available on `Usage.providerMetadata` for debugging.
+ * provider-native breakdown stays available on `Usage.native` for debugging.
  */
 export const subtractTokens = (total: number | undefined, subtrahend: number | undefined): number | undefined => {
   if (total === undefined) return undefined
@@ -460,15 +460,6 @@ export const flattenRequest = (request: LLMRequest): LLMRequest => {
     messages,
     toolChoice: flattenToolChoice(request.toolChoice, all, declared),
   }
-}
-
-/**
- * @deprecated Routes without native namespaces already receive flattened requests; use `flattenRequest`. Removed in
- * the next minor.
- */
-export const flattenToolRequest = (request: LLMRequest) => {
-  const flat = flattenRequest(request)
-  return { tools: flattenTools(flat.tools), request: flat }
 }
 
 // A forced choice names a namespaced tool by its path (`crm.lookup`); point it at the flattened definition.
